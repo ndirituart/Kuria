@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User 1 Dashboard</title>
+ 
+</head>
+<body>
+  <header>
+    <h1>Kuria Hotel MIS</h1>
+    <div class="profile">
+      <span>User 1</span>
+      <img src="assets/Profile.png" alt="Profile">
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Upload an Image</h2>
+    <form id="uploadForm">
+      <label for="title">Image Title:</label>
+      <input type="text" id="title" placeholder="Image Title" required>
+      <label for="image">Select Image:</label>
+      <input type="file" id="image" accept="image/jpeg" required>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="message" style="margin-top: 1rem; color: green; display: none;"></div>
+  </div>
+
+  <footer>
+    <p>Kuria Hotel MIS @2026</p>
+  </footer>
+
+  <script>
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const imageInput = document.getElementById('image');
+      const file = imageInput.files[0];
+
+      if (!file) {
+        alert('Please select an image!');
+        return;
+      }
+
+      // Read the image file as a data URL
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const imageData = {
+          title: title,
+          image: event.target.result, // base64 encoded image
+          timestamp: new Date().toISOString(),
+          username: 'User1'
+        };
+
+        // Store in localStorage
+        localStorage.setItem('pendingImage', JSON.stringify(imageData));
+
+        // Show success message
+        const msg = document.getElementById('message');
+        msg.textContent = '✅ Image uploaded successfully! Redirecting...';
+        msg.style.display = 'block';
+
+        // Redirect to User 2 page after 1.5 seconds
+        setTimeout(() => {
+          window.location.href = 'user2.html';
+        }, 1500);
+      };
+
+      reader.readAsDataURL(file); // Convert image to base64
+    });
+  </script>
+</body>
+</html>

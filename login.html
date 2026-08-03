@@ -4,55 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
- 
-</head>
-<body>
-  <header>
-    <h1>Kuria Hotel MIS</h1>
-    <div class="profile">
-      <span>Guest</span>
-       <img src="assets/Profile.png" alt="Profile">
-      </div>
-  </header>
-
-  <div class="container">
-    <h2>Login</h2>
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Username" required>
-      <input type="password" id="password" placeholder="Password" required>
-      <button type="submit">PROCEED</button>
-    </form>
-  </div>
-
-  <footer>
-    <p>Kuria Hotel MIS @2026</p>
-  </footer>
-
-  
-</body>
-</html>
-
-<script>
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const username = document.getElementById('username').value;
-      const password = document.getElementById('password').value;
-
-      // Check credentials
-      if (username === 'Ms. Janet Simatwa' && password === 'Tup1k3Kw@Bidii') {
-        window.location.href = 'studentchef.html';
-      } else if (username === 'Mr. John Doe' && password === 'H@iy@!Unauza') {
-        window.location.href = 'souschef.html';
-      } else if (username === 'Mr. Jane Smith' && password === 'I@mTh3B0ss') {
-        window.location.href = 'chef.html';
-      } else {
-        alert('Invalid credentials!');
-      }
-    });
-  </script>
-
-
- <style>
+  <style>
     html, body {
       height: 100%;
       margin: 0;
@@ -78,7 +30,7 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      justify-content: flex-end; /* Center the button horizontally */
+      justify-content: flex-end;
       width: 100%;
     }
 
@@ -104,7 +56,7 @@
     }
 
     .container {
-      flex: 1; /* This makes the container grow to fill the available space */
+      flex: 1;
       max-width: 500px;
       margin: 2rem auto;
       padding: 2rem;
@@ -126,7 +78,7 @@
       font-size: 1rem;
     }
 
-    button {
+    button[type="submit"] {
       background-color: #0d47a1;
       color: white;
       padding: 0.75rem;
@@ -137,8 +89,27 @@
       font-weight: bold;
     }
 
-    button:hover {
+    button[type="submit"]:hover {
       background-color: #0a3a8a;
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .password-container input {
+      padding-right: 2.5rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #777;
     }
 
     footer {
@@ -146,7 +117,69 @@
       padding: 1rem;
       background-color: #0d47a1;
       color: white;
-      margin-top: auto; /* This pushes the footer to the bottom */
+      margin-top: auto;
     }
   </style>
+</head>
+<body>
+  <header>
+    <h1>Kuria Hotel MIS</h1>
+    <div class="profile">
+      <span>Guest</span>
+      <img src="assets/Profile.png" alt="Profile">
+      <button class="proceed-btn" onclick="window.location.href='index.html'">PROCEED</button>
+    </div>
+  </header>
 
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <div class="password-container">
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="button" class="toggle-password" id="togglePassword">
+          👁️
+        </button>
+      </div>
+      <button type="submit">PROCEED</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>Kuria Hotel MIS @2026</p>
+  </footer>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Check credentials
+      if (username === 'Ms. Janet Simatwa' && password === 'Tup1k3Kw@Bidii') {
+        window.location.href = 'studentchef.html';
+      } else if (username === 'Mr. John Doe' && password === 'H@iy@!Unauza') {
+        window.location.href = 'souschef.html';
+      } else if (username === 'Mr. Jane Smith' && password === 'I@mTh3B0ss') {
+        window.location.href = 'chef.html';
+      } else {
+        alert('Invalid credentials!');
+      }
+    });
+
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const toggleButton = document.getElementById('togglePassword');
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleButton.textContent = '🔒';
+      } else {
+        passwordInput.type = 'password';
+        toggleButton.textContent = '👁️';
+      }
+    });
+  </script>
+</body>
+</html>

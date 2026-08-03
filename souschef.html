@@ -4,7 +4,127 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>User 2 Dashboard</title>
-  <style>
+  
+</head>
+<body>
+  <header>
+    <h1>Kuria Hotel MIS</h1>
+    <div class="profile">
+      <span>User 2</span>
+      <img src="assets/Profile.png" alt="Profile">
+      <button class="proceed-btn" onclick="window.location.href='login.html'">PROCEED</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Pending Requests</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Photo</th>
+          <th>Title</th>
+          <th>Timestamp</th>
+          <th>Actions</th>
+          <th>Comment</th>
+        </tr>
+      </thead>
+      <tbody id="dynamic-content">
+        <!-- Data will be inserted here -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>Kuria Hotel MIS @2026</p>
+  </footer>
+
+  <script>
+    // Function to load pending image from localStorage
+    function loadPendingImage() {
+      const storedData = localStorage.getItem('pendingImage');
+      const tbody = document.getElementById('dynamic-content');
+
+      if (storedData) {
+        const data = JSON.parse(storedData);
+        
+        // Display the data in the table
+        tbody.innerHTML = `
+          <tr>
+            <td>${data.username || 'User1'}</td>
+            <td><img src="${data.image}" alt="${data.title}"></td>
+            <td>${data.title}</td>
+            <td>${new Date(data.timestamp).toLocaleString()}</td>
+            <td>
+              <button class="approve-btn" onclick="approveRequest(this)">APPROVE</button>
+              <button class="reject-btn" onclick="rejectRequest(this)">REJECT</button>
+            </td>
+            <td><input type="text" placeholder="Add comment"></td>
+          </tr>
+        `;
+      } else {
+        // No pending data
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="no-data">No pending requests at this time.</td>
+          </tr>
+        `;
+      }
+    }
+
+    // Approve function
+    function approveRequest(button) {
+      const row = button.closest('tr');
+      const title = row.cells[2].textContent;
+      if (confirm(`Approve "${title}"? This will remove it from the queue.`)) {
+        // Remove from localStorage
+        localStorage.removeItem('pendingImage');
+        // Remove the row from the table
+        row.remove();
+        
+        // Check if table is now empty
+        const tbody = document.getElementById('dynamic-content');
+        if (tbody.children.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="no-data">No pending requests at this time.</td>
+            </tr>
+          `;
+        }
+        alert('Request approved!');
+      }
+    }
+
+    // Reject function
+    function rejectRequest(button) {
+      const row = button.closest('tr');
+      const title = row.cells[2].textContent;
+      if (confirm(`Reject "${title}"? This will remove it from the queue.`)) {
+        // Remove from localStorage
+        localStorage.removeItem('pendingImage');
+        // Remove the row from the table
+        row.remove();
+        
+        // Check if table is now empty
+        const tbody = document.getElementById('dynamic-content');
+        if (tbody.children.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="no-data">No pending requests at this time.</td>
+            </tr>
+          `;
+        }
+        alert('Request rejected.');
+      }
+    }
+
+    // Load data when page loads
+    window.onload = loadPendingImage;
+  </script>
+</body>
+</html>
+
+<style>
     * {
       margin: 0;
       padding: 0;
@@ -14,6 +134,9 @@
     body {
       background-color: #e0f7fa;
       color: #0d47a1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
     header {
       background-color: #0d47a1;
@@ -53,6 +176,7 @@
       background-color: white;
       border-radius: 8px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      flex: 1;
     }
     table {
       width: 100%;
@@ -68,7 +192,7 @@
       background-color: #0d47a1;
       color: white;
     }
-    img {
+    td img {
       width: 50px;
       height: 50px;
       object-fit: cover;
@@ -85,9 +209,15 @@
       background-color: #4caf50;
       color: white;
     }
+    .approve-btn:hover {
+      background-color: #388e3c;
+    }
     .reject-btn {
       background-color: #f44336;
       color: white;
+    }
+    .reject-btn:hover {
+      background-color: #c62828;
     }
     input[type="text"] {
       width: 100%;
@@ -95,82 +225,17 @@
       border: 1px solid #ccc;
       border-radius: 5px;
     }
+    .no-data {
+      text-align: center;
+      padding: 2rem;
+      color: #888;
+      font-style: italic;
+    }
     footer {
-  text-align: center;
-  padding: 1rem;
-  background-color: #0d47a1;
-  color: white;
-  margin-top: auto; 
-}
+      text-align: center;
+      padding: 1rem;
+      background-color: #0d47a1;
+      color: white;
+      margin-top: auto;
+    }
   </style>
-</head>
-<body>
-  <header>
-    <h1>Kuria Hotel MIS</h1>
-    <div class="profile">
-      <span>User 2</span>
-       <img src="assets/Profile.png" alt="Profile">
-      <button class="proceed-btn" onclick="window.location.href='login.html'">PROCEED</button>
-    </div>
-  </header>
-
-  <div class="container">
-    <h2>Pending Requests</h2>
-    <!--Dynamic table to receive requests-->
-    <table>
-      <thead>
-        <tr>
-          <th>Username</th>
-          <th>Photo</th>
-          <th>Title</th>
-          <th>Timestamp</th>
-          <th>Actions</th>
-          <th>Comment</th>
-        </tr>
-      </thead>
-  <tbody id="dynamic-content">
-  
-  </tbody>
-</table>
-
-  </div>
-
-  <footer>
-    <p>Kuria Hotel MIS @2026</p>
-  </footer>
-</body>
-</html>
-
-<script>
-  // Function to parse URL parameters
-  function getUrlParams() {
-    const params = new URLSearchParams(window.location.search);
-    return {
-      title: params.get('title'),
-      image: params.get('image'),
-      timestamp: params.get('timestamp'),
-    };
-  }
-
-  // Display the dynamic content
-  const params = getUrlParams();
-  if (params.title && params.image) {
-    document.getElementById('dynamic-content').innerHTML = `
-      <tr>
-        <td>User1</td>
-        <td><img src="https://via.placeholder.com/50" alt="Preview"></td>
-        <td>${params.title}</td>
-        <td>${new Date(params.timestamp).toLocaleString()}</td>
-        <td>
-          <button class="approve-btn">APPROVE</button>
-          <button class="reject-btn">REJECT</button>
-        </td>
-        <td><input type="text" placeholder="Add comment"></td>
-      </tr>
-    `;
-  }
-
-  
-</script>
-
-
