@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gear Health System - Driving Quality Healthcare</title>
+ 
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="alert-bar">
+    <p>Disrupting Access Barriers to Quality Healthcare in Africa.</p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="logo">
+      <img src="Logo.png" alt="Logo" />
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">Find a Provider</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Departments</a></li>
+        <li><a href="#">Appointments</a></li>
+        <li><a href="#">Health Library</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#">Need Help?</a>
+      <a href="#">Search</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Your main headline here</h1>
+    <p>Sub‑headline or call to action</p>
+    <!-- Placeholder for media like image/video -->
+    <div class="hero-media">
+      <!-- Insert hero image or video here -->
+    </div>
+    <div class="hero-buttons">
+      <a href="#" class="btn">Primary Action</a>
+      <a href="#" class="btn">Secondary Action</a>
+    </div>
+  </section>
+
+  <!-- Sections for content tiles/cards -->
+  <section class="info-cards">
+    <div class="card">
+      <h2>Section Title</h2>
+      <p>Description or summary</p>
+      <a href="#">Learn More</a>
+    </div>
+    <!-- Duplicate as needed -->
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2025 Your Company. All rights reserved.</p>
+    <nav class="footer-nav">
+      <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Contact</a>
+    </nav>
+  </footer>
+
+  <!-- Scripts (optional) -->
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9fa;
+}
+a {
+  color: #0074cc;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ====== Container Utility ====== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* ====== Header / Navigation ====== */
+.site-header {
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  padding: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.main-nav a {
+  font-weight: 500;
+}
+
+/* ====== Alert Bar ====== */
+.alert-bar {
+  background-color: #004990;
+  color: #ffffff;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ====== Hero Section ====== */
+.hero {
+  background: linear-gradient(to right, #eaf4ff, #ffffff);
+  padding: 4rem 1rem;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.25rem;
+  color: #555;
+  margin-bottom: 2rem;
+}
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #0074cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover {
+  background-color: #005fa3;
+}
+
+/* ====== Cards Section ====== */
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 3rem 1rem;
+  justify-content: center;
+}
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  width: 300px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  text-align: center;
+}
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* ====== Footer ====== */
+.site-footer {
+  background-color: #f1f1f1;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666;
+}
+.footer-nav a {
+  margin: 0 0.5rem;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .info-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}

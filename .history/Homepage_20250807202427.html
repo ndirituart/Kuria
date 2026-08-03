@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Health Portal</title>
+
+  <!-- Embedded CSS -->
+  <style>
+    /* ====== Reset and Base ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+    a {
+      color: #0074cc;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 1rem;
+    }
+
+    /* ====== Alert Bar ====== */
+    .alert-bar {
+      background-color: #004990;
+      color: #ffffff;
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* ====== Header ====== */
+    .site-header {
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      padding: 1rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo img {
+      height: 40px;
+    }
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .main-nav a {
+      font-weight: 500;
+    }
+    .header-actions a {
+      margin-left: 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* ====== Hero Section ====== */
+    .hero {
+      background: linear-gradient(to right, #eaf4ff, #ffffff);
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      background-color: #0074cc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background-color: #005fa3;
+    }
+
+    /* ====== Cards Section ====== */
+    .info-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 3rem 1rem;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      width: 300px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ====== Footer ====== */
+    .site-footer {
+      background-color: #f1f1f1;
+      padding: 2rem 1rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #666;
+    }
+    .footer-nav a {
+      margin: 0 0.5rem;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .main-nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .info-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Alert Bar -->
+  <div class="alert-bar">
+    <p>Notice: Your health and safety is our top priority. <a href="#">Read our COVID-19 guidelines</a>.</p>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header container">
+    <div class="logo">
+      <img src="logo.png" alt="Your Logo" />
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">Find a Doctor</a></li>
+        <li><a href="#">Appointments</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Departments</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#">Help</a>
+      <a href="#">Search</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Welcome to Your Health Portal</h1>
+      <p>Expert care, trusted professionals, and personalized service</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn">Book Appointment</a>
+        <a href="#" class="btn">Find a Specialist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <section class="info-cards container">
+    <div class="card">
+      <h2>Primary Care</h2>
+      <p>Family medicine, internal medicine, and preventive care.</p>
+      <a href="#">Explore</a>
+    </div>
+    <div class="card">
+      <h2>Specialty Services</h2>
+      <p>Heart, Cancer, Orthopedics, and more expert centers.</p>
+      <a href="#">See Services</a>
+    </div>
+    <div class="card">
+      <h2>Virtual Visits</h2>
+      <p>Get care from home with our telemedicine options.</p>
+      <a href="#">Start Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2025 Your Hospital Name. All rights reserved.</p>
+    <div class="footer-nav">
+      <a href="#">Privacy</a> |
+      <a href="#">Terms</a> |
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
