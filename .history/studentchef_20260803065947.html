@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User 1 Dashboard</title>
+
+</head>
+<body>
+  <header>
+    <h1>Kuria Hotel MIS</h1>
+    <div class="profile">
+      <span>User 1</span>
+       <img src="assets/Profile.png" alt="Profile">
+      <button class="proceed-btn" onclick="window.location.href='login.html'">PROCEED</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Upload an Image</h2>
+    <form id="uploadForm">
+      <label for="title">Image Title:</label>
+      <input type="text" id="title" placeholder="Image Title" required>
+      <label for="image">Select Image:</label>
+      <input type="file" id="image" accept="image/jpeg" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>Kuria Hotel MIS @2026</p>
+  </footer>
+
+  <script>
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const image = document.getElementById('image').files;
+      if (image) {
+        alert(`Image "${title}" uploaded successfully!`);
+      } else {
+        alert('Please select an image!');
+      }
+    });
+  </script>
+</body>
+</html>
+
