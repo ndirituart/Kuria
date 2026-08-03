@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User 2 Dashboard</title>
+
+</head>
+<body>
+  <header>
+    <h1>Kuria Hotel MIS</h1>
+    <div class="profile">
+      <span>User 2</span>
+       <img src="assets/Profile.png" alt="Profile">
+      <button class="proceed-btn" onclick="window.location.href='login.html'">PROCEED</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Pending Requests</h2>
+    <!--Dynamic table to receive requests-->
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Photo</th>
+          <th>Title</th>
+          <th>Timestamp</th>
+          <th>Actions</th>
+          <th>Comment</th>
+        </tr>
+      </thead>
+  <tbody id="dynamic-content">
+  
+  </tbody>
+</table>
+
+  </div>
+
+  <footer>
+    <p>Kuria Hotel MIS @2026</p>
+  </footer>
+</body>
+</html>
+
+<script>
+  // Function to parse URL parameters
+  function getUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      title: params.get('title'),
+      image: params.get('image'),
+      timestamp: params.get('timestamp'),
+    };
+  }
+
+  // Display the dynamic content
+  const params = getUrlParams();
+  if (params.title && params.image) {
+    document.getElementById('dynamic-content').innerHTML = `
+      <tr>
+        <td>User1</td>
+        <td><img src="https://via.placeholder.com/50" alt="Preview"></td>
+        <td>${params.title}</td>
+        <td>${new Date(params.timestamp).toLocaleString()}</td>
+        <td>
+          <button class="approve-btn">APPROVE</button>
+          <button class="reject-btn">REJECT</button>
+        </td>
+        <td><input type="text" placeholder="Add comment"></td>
+      </tr>
+    `;
+  }
+
+  
+</script>
+
+
+

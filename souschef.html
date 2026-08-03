@@ -116,6 +116,7 @@
 
   <div class="container">
     <h2>Pending Requests</h2>
+    <!--Dynamic table to receive requests-->
     <table>
       <thead>
         <tr>
@@ -127,31 +128,11 @@
           <th>Comment</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td>User1</td>
-          <td><img src="https://via.placeholder.com/50" alt="Preview"></td>
-          <td>Sample Image 1</td>
-          <td>2026-07-31 10:00 AM</td>
-          <td>
-            <button class="approve-btn">APPROVE</button>
-            <button class="reject-btn">REJECT</button>
-          </td>
-          <td><input type="text" placeholder="Add comment"></td>
-        </tr>
-        <tr>
-          <td>User1</td>
-          <td><img src="https://via.placeholder.com/50" alt="Preview"></td>
-          <td>Sample Image 2</td>
-          <td>2026-07-31 11:00 AM</td>
-          <td>
-            <button class="approve-btn">APPROVE</button>
-            <button class="reject-btn">REJECT</button>
-          </td>
-          <td><input type="text" placeholder="Add comment"></td>
-        </tr>
-      </tbody>
-    </table>
+  <tbody id="dynamic-content">
+  
+  </tbody>
+</table>
+
   </div>
 
   <footer>
@@ -159,3 +140,37 @@
   </footer>
 </body>
 </html>
+
+<script>
+  // Function to parse URL parameters
+  function getUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      title: params.get('title'),
+      image: params.get('image'),
+      timestamp: params.get('timestamp'),
+    };
+  }
+
+  // Display the dynamic content
+  const params = getUrlParams();
+  if (params.title && params.image) {
+    document.getElementById('dynamic-content').innerHTML = `
+      <tr>
+        <td>User1</td>
+        <td><img src="https://via.placeholder.com/50" alt="Preview"></td>
+        <td>${params.title}</td>
+        <td>${new Date(params.timestamp).toLocaleString()}</td>
+        <td>
+          <button class="approve-btn">APPROVE</button>
+          <button class="reject-btn">REJECT</button>
+        </td>
+        <td><input type="text" placeholder="Add comment"></td>
+      </tr>
+    `;
+  }
+
+  
+</script>
+
+
